@@ -1,7 +1,7 @@
 plugins {
     id("pm.platform-conventions")
     id("pm.shadow-conventions")
-    id("xyz.jpenilla.run-velocity") version "3.1.0"
+    id("xyz.jpenilla.run-velocity") version "3.2.0"
 }
 
 dependencies {

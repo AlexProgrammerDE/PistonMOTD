@@ -1,7 +1,7 @@
 plugins {
     id("pm.platform-conventions")
     id("pm.kyori-conventions")
-    id("xyz.jpenilla.run-paper") version "3.1.0"
+    id("xyz.jpenilla.run-paper") version "3.2.0"
 }
 
 dependencies {
