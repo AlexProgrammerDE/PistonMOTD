@@ -59,6 +59,45 @@ public record StatusPingHandler(PistonMOTDPlugin plugin) {
     plugin.getPlatform().warn("\"%s\" was activated in the config, but your platform does not support this feature!".formatted(value));
   }
 
+  private static String versionNameForClient(PistonStatusPing ping, String name) {
+    if (!name.contains("§l")) {
+      return name;
+    }
+
+    int protocol;
+    try {
+      protocol = ping.getClientProtocol();
+    } catch (PMUnsupportedConfigException ignored) {
+      return name;
+    }
+    if (protocol < 47 || protocol > 340) {
+      return name;
+    }
+
+    // Clients from 1.8 through 1.12.2 stop drawing bold at a color change,
+    // but their width calculation needs an explicit reset as well.
+    StringBuilder result = new StringBuilder(name.length());
+    int start = 0;
+    boolean bold = false;
+    for (int i = 0; i + 1 < name.length(); i++) {
+      if (name.charAt(i) != '§') {
+        continue;
+      }
+      char code = name.charAt(i + 1);
+      if (code == 'l') {
+        bold = true;
+      } else if (code == 'r') {
+        bold = false;
+      } else if (bold && "0123456789abcdef".indexOf(code) >= 0) {
+        result.append(name, start, i).append("§r");
+        start = i;
+        bold = false;
+      }
+      i++;
+    }
+    return result.append(name, start, name.length()).toString();
+  }
+
   private void applyServerConfig(PistonStatusPing ping, PistonMOTDBaseServerConfig config) {
     Set<UUID> vanished = new HashSet<>();
 
@@ -181,10 +220,11 @@ public record StatusPingHandler(PistonMOTDPlugin plugin) {
 
     if (config.isVersionNameActivated()) {
       try {
-        ping.setVersionName(PlaceholderUtil.parseTextToLegacy(parseWithPing(ping, config.getVersionNameText()
+        String versionName = PlaceholderUtil.parseTextToLegacy(parseWithPing(ping, config.getVersionNameText()
           .replace("%aftericon%", PMHelpers.AFTER_ICON)
           .replace("<after_icon>", PMHelpers.AFTER_ICON)
-        )));
+        ));
+        ping.setVersionName(versionNameForClient(ping, versionName));
       } catch (PMUnsupportedConfigException e) {
         logUnsupportedConfig("version.name");
       }
