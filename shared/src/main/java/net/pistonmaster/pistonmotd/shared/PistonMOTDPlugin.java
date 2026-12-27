@@ -153,6 +153,9 @@ public class PistonMOTDPlugin {
   }
 
   public void checkUpdate() {
+    if (!getPluginConfig().isUpdateChecking()) {
+      return;
+    }
     platform.startup("Checking for a newer version");
     try {
       String currentVersionString = platform.getVersion();
@@ -167,7 +170,8 @@ public class PistonMOTDPlugin {
       } else {
         platform.startup("You're up to date!");
       }
-    } catch (IOException e) {
+    } catch (IOException | RuntimeException e) {
+      // PistonUtils 1.4.0 can throw unchecked exceptions while parsing a release.
       platform.error("Could not check for updates!", e);
     }
   }

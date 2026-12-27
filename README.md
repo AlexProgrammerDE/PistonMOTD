@@ -22,6 +22,17 @@
 
 Compatible with external MOTD plugins. (Can't promise it will work with every MOTD plugin.)
 
+## Server list settings
+
+Use `version.name.text` for the label that players see when their client
+version is incompatible. You can place bold and plain colors next to each
+other, for example `<yellow><bold>Text</bold></yellow><white>WithNoSpace</white>`.
+On clients from 1.8 through 1.12.2 the plugin resets bold before a color
+change so the server list measures the label correctly.
+
+Set `updateChecking: false` in `config.yml` to skip the startup release
+lookup on any platform.
+
 ## 🌈 Community
 
 Feel free to join our Discord community server:

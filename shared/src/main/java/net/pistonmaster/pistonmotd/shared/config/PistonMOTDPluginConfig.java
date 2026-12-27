@@ -12,7 +12,7 @@ public class PistonMOTDPluginConfig extends PistonMOTDBaseServerConfig {
   @Comment({"", "Advanced features and protocol-specific behavior."})
   private PluginAdvanced advanced = new PluginAdvanced();
 
-  @Comment({"", "Check for updates on startup. (Only works on Sponge)"})
+  @Comment({"", "Check for updates on startup. Set to false to skip the release lookup."})
   private boolean updateChecking = true;
 
   @Getter
